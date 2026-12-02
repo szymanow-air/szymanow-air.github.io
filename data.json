@@ -1,35 +1,3 @@
-
-
-{% set data = {
-  "updated": now().isoformat(),
-  "local": {
-    "pm1": states('sensor.szymanow_local_pm1') | float(none),
-    "pm25": states('sensor.szymanow_local_pm2_5') | float(none),
-    "pm10": states('sensor.szymanow_local_pm10') | float(none)
-  },
-  "weather": {
-    "temperature": states('sensor.eve_weather_20ebs9901_temperatura') | float(none),
-    "humidity": states('sensor.eve_weather_20ebs9901_wilgotnosc') | float(none),
-    "pressure": states('sensor.eve_weather_20ebs9901_cisnienie') | float(none),
-    "trend": states('sensor.eve_weather_20ebs9901_weather_trend')
-  },
-  "averages": {
-    "pm1_1h": states('sensor.szymanow_local_pm1_1h') | float(none),
-    "pm1_24h": states('sensor.szymanow_local_pm1_24h') | float(none),
-    "pm25_1h": states('sensor.szymanow_local_pm2_5_1h') | float(none),
-    "pm25_24h": states('sensor.szymanow_local_pm2_5_24h') | float(none),
-    "pm10_1h": states('sensor.szymanow_local_pm10_1h') | float(none),
-    "pm10_24h": states('sensor.szymanow_local_pm10_24h') | float(none)
-  },
-  "comparison": {
-    "widawa_pm25": states('sensor.sensor_66513_widawa_pm2_5') | float(none),
-    "widawa_pm10": states('sensor.sensor_66513_widawa_pm10') | float(none),
-    "cams_pm25": states('sensor.szymanow_pm2_5') | float(none),
-    "cams_pm10": states('sensor.szymanow_pm10') | float(none)
-  },
-  "history": []
-} %}
-{{ data | to_json(pretty_print=True) }}
 {
   "updated": "2026-12-02T13:58:05.432503+01:00",
   "local": {
@@ -59,26 +27,3 @@
   },
   "history": []
 }
-Rodzaj wyniku: dict
-
-Ten szablon aktualizuje się z rozpoczęciem każdej minuty.
-
-Ten szablon nasłuchuje następujących zdarzeń zmiany stanu:
-
-Encja: sensor.eve_weather_20ebs9901_cisnienie
-Encja: sensor.eve_weather_20ebs9901_temperatura
-Encja: sensor.eve_weather_20ebs9901_weather_trend
-Encja: sensor.eve_weather_20ebs9901_wilgotnosc
-Encja: sensor.sensor_66513_widawa_pm10
-Encja: sensor.sensor_66513_widawa_pm2_5
-Encja: sensor.szymanow_local_pm1
-Encja: sensor.szymanow_local_pm10
-Encja: sensor.szymanow_local_pm10_1h
-Encja: sensor.szymanow_local_pm10_24h
-Encja: sensor.szymanow_local_pm1_1h
-Encja: sensor.szymanow_local_pm1_24h
-Encja: sensor.szymanow_local_pm2_5
-Encja: sensor.szymanow_local_pm2_5_1h
-Encja: sensor.szymanow_local_pm2_5_24h
-Encja: sensor.szymanow_pm10
-Encja: sensor.szymanow_pm2_5
