@@ -142,10 +142,14 @@ h2 {
   margin: 8px 0 20px;
 }
 
+/* Skala jakości powietrza */
+
 .scale {
   display: grid;
-  grid-template-columns: repeat(6,1fr);
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  align-items: center;
   gap: 5px;
+  height: 20px;
   margin-bottom: 8px;
 }
 
@@ -153,16 +157,29 @@ h2 {
   height: 10px;
   border-radius: 5px;
   position: relative;
+  transition: height .25s ease, box-shadow .25s ease;
+}
+
+.segment.active {
+  height: 20px;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 0 10px rgba(255,255,255,.15);
+  z-index: 1;
 }
 
 .segment.active::after {
-  content: "▲";
+  content: "";
   position: absolute;
-  top: 10px;
+  top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
-  color: white;
-  font-size: 12px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 15px solid #ffffff;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.35));
 }
 
 .scale-labels {
@@ -170,7 +187,7 @@ h2 {
   justify-content: space-between;
   font-size: 11px;
   color: var(--muted);
-  margin: 18px 0;
+  margin: 32px 0 18px;
 }
 
 .tiles {
