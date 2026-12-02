@@ -220,6 +220,8 @@ h2 {
   color: var(--muted);
 }
 
+/* Warunki atmosferyczne */
+
 .weather {
   display: grid;
   gap: 12px;
@@ -244,7 +246,63 @@ h2 {
   margin-left: auto;
   font-size: 26px;
   font-weight: 600;
+  white-space: nowrap;
 }
+
+/* Temperatura minimalna i maksymalna */
+
+.temperature-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  margin: 20px 0 10px;
+}
+
+.temperature-extremes {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.temperature-extreme {
+  background: var(--tile);
+  border-radius: 12px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.temperature-extreme-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.temperature-arrow {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.temperature-extreme-value {
+  font-size: 27px;
+  font-weight: 600;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.temperature-min {
+  color: #82c9ff;
+}
+
+.temperature-max {
+  color: #e99b42;
+}
+
+/* Statystyki i porównania */
 
 table {
   border-collapse: collapse;
@@ -341,6 +399,8 @@ footer {
 
 a { color: var(--accent); }
 
+/* Urządzenia mobilne */
+
 @media(max-width:1000px) {
   .resort-brand {
     position: static;
@@ -352,17 +412,60 @@ a { color: var(--accent); }
 }
 
 @media(max-width:760px) {
-  .layout { grid-template-columns: 1fr; }
-  .container { padding: 20px 14px; }
-  .card { padding: 18px; }
-  h1 { font-size: 28px; }
-  .quality { font-size: 28px; }
-  .tile { padding: 12px 9px; }
-  .weather-value { font-size: 23px; }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 20px 14px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .quality {
+    font-size: 28px;
+  }
+
+  .tile {
+    padding: 12px 9px;
+  }
+
+  .weather-value {
+    font-size: 23px;
+  }
 
   .resort-brand {
     font-size: 24px;
     padding-top: 6px;
+  }
+
+  .temperature-extreme {
+    padding: 12px;
+  }
+
+  .temperature-extreme-value {
+    font-size: 24px;
+  }
+}
+
+@media(max-width:380px) {
+  .weather-row {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .weather-value {
+    font-size: 20px;
+  }
+
+  .temperature-extreme-value {
+    font-size: 21px;
   }
 }
 </style>
@@ -429,11 +532,13 @@ a { color: var(--accent); }
         <div class="value" id="pm1">—</div>
         <div class="unit">µg/m³</div>
       </div>
+
       <div class="tile">
         <div class="label">PM2.5</div>
         <div class="value" id="pm25">—</div>
         <div class="unit">µg/m³</div>
       </div>
+
       <div class="tile">
         <div class="label">PM10</div>
         <div class="value" id="pm10">—</div>
@@ -452,6 +557,7 @@ a { color: var(--accent); }
     <h2>Warunki atmosferyczne</h2>
 
     <div class="weather">
+
       <div class="weather-row">
         <div class="weather-icon">🌡️</div>
         <div class="label">Temperatura</div>
@@ -475,11 +581,45 @@ a { color: var(--accent); }
              style="color:#c5b5f8"
              id="pressure">— hPa</div>
       </div>
+
+    </div>
+
+    <div class="temperature-section-label">
+      TEMPERATURA · OSTATNIE 24 H
+    </div>
+
+    <div class="temperature-extremes">
+
+      <div class="temperature-extreme">
+        <div class="temperature-extreme-label">
+          <span class="temperature-arrow temperature-min">↓</span>
+          <span>Minimalna</span>
+        </div>
+
+        <div class="temperature-extreme-value temperature-min"
+             id="temperature-min-24h">
+          — °C
+        </div>
+      </div>
+
+      <div class="temperature-extreme">
+        <div class="temperature-extreme-label">
+          <span class="temperature-arrow temperature-max">↑</span>
+          <span>Maksymalna</span>
+        </div>
+
+        <div class="temperature-extreme-value temperature-max"
+             id="temperature-max-24h">
+          — °C
+        </div>
+      </div>
+
     </div>
 
     <p class="muted">
       Eve Weather · lokalne pomiary meteorologiczne
     </p>
+
   </section>
 
 </div>
@@ -501,17 +641,20 @@ a { color: var(--accent); }
           <th>Ostatnie 24 h</th>
         </tr>
       </thead>
+
       <tbody>
         <tr>
           <td>PM1</td>
           <td id="pm1-1h">—</td>
           <td id="pm1-24h">—</td>
         </tr>
+
         <tr>
           <td>PM2.5</td>
           <td id="pm25-1h">—</td>
           <td id="pm25-24h">—</td>
         </tr>
+
         <tr>
           <td>PM10</td>
           <td id="pm10-1h">—</td>
@@ -534,6 +677,7 @@ a { color: var(--accent); }
         <span>Szymanów · BleBox</span>
         <span id="compare-local">—</span>
       </div>
+
       <div class="bar-track">
         <div class="bar-fill" id="bar-local"></div>
       </div>
@@ -544,6 +688,7 @@ a { color: var(--accent); }
         <span>Widawa · Sensor.Community</span>
         <span id="compare-widawa">—</span>
       </div>
+
       <div class="bar-track">
         <div class="bar-fill" id="bar-widawa"></div>
       </div>
@@ -554,6 +699,7 @@ a { color: var(--accent); }
         <span>Open-Meteo · CAMS</span>
         <span id="compare-cams">—</span>
       </div>
+
       <div class="bar-track">
         <div class="bar-fill" id="bar-cams"></div>
       </div>
@@ -574,11 +720,13 @@ a { color: var(--accent); }
 
 <section class="card">
   <h2>Zapylenie – ostatnie 24 godziny</h2>
+
   <div class="chart" id="chart">
     <p class="muted">
       Oczekiwanie na dane historyczne.
     </p>
   </div>
+
   <div class="legend">
     <span style="color:#82c9ff">● PM1</span>
     <span style="color:#e86b70">● PM2.5</span>
@@ -592,16 +740,19 @@ a { color: var(--accent); }
 
 <section class="card">
   <h2>Niezależny monitoring środowiska</h2>
+
   <p class="muted">
     Szymanów Air to lokalna inicjatywa udostępniająca
     mieszkańcom informacje o jakości powietrza
     i warunkach atmosferycznych w Szymanowie.
   </p>
+
   <p class="muted">
     Pomiary mają charakter informacyjny.
     Nie zastępują oficjalnych pomiarów GIOŚ
     ani komunikatów służb publicznych.
   </p>
+
   <p class="muted">
     Źródła:
     BleBox airSensor, Eve Weather,
@@ -633,19 +784,45 @@ const qualityNames = [
 ];
 
 function number(v) {
-  if (v === null || v === undefined ||
-      v === "" || typeof v === "boolean") return null;
+  if (
+    v === null ||
+    v === undefined ||
+    v === "" ||
+    typeof v === "boolean"
+  ) return null;
+
   const n = Number(v);
+
   return Number.isFinite(n) ? n : null;
 }
 
 function format(v, digits = 0) {
   const n = number(v);
+
   return n === null ? "—" :
     n.toLocaleString("pl-PL", {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits
     });
+}
+
+/* Formatowanie temperatury bez ujemnego zera */
+
+function formatTemperature(v, showPlus = false) {
+  const n = number(v);
+
+  if (n === null) return "— °C";
+
+  const rounded = Math.abs(n) < 0.05 ? 0 : n;
+
+  const result = rounded.toLocaleString("pl-PL", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1
+  });
+
+  const prefix = showPlus && rounded > 0 ? "+" : "";
+
+  return prefix + result + " °C";
 }
 
 function set(id, value) {
@@ -654,8 +831,11 @@ function set(id, value) {
 
 function level(v, thresholds) {
   const n = number(v);
+
   if (n === null || n < 0) return null;
+
   const i = thresholds.findIndex(t => n <= t);
+
   return i === -1 ? 5 : i;
 }
 
@@ -682,6 +862,7 @@ function updateQuality(pm25,pm10) {
   }
 
   const i = Math.max(a,b);
+
   el.textContent = qualityNames[i];
   el.style.color = colors[i];
 
@@ -694,8 +875,10 @@ function updateBar(id,value,max) {
   const i = pm25Level(n);
   const bar = document.getElementById("bar-"+id);
 
-  set("compare-"+id,
-    n === null ? "—" : format(n,1)+" µg/m³");
+  set(
+    "compare-"+id,
+    n === null ? "—" : format(n,1)+" µg/m³"
+  );
 
   bar.style.width = n === null ? "0%" :
     Math.max(0,Math.min(100,n/max*100))+"%";
@@ -706,6 +889,7 @@ function updateBar(id,value,max) {
 
 function renderChart(history) {
   const target = document.getElementById("chart");
+
   if (!Array.isArray(history)) return;
 
   const end = Date.now();
@@ -718,7 +902,8 @@ function renderChart(history) {
     pm10: number(p.pm10)
   })).filter(p =>
     Number.isFinite(p.t) &&
-    p.t >= start && p.t <= end
+    p.t >= start &&
+    p.t <= end
   ).sort((a,b) => a.t-b.t);
 
   if (data.length < 2) {
@@ -735,14 +920,23 @@ function renderChart(history) {
     return;
   }
 
-  const W = 800, H = 260;
-  const L = 48, R = 15, T = 15, B = 32;
+  const W = 800;
+  const H = 260;
+  const L = 48;
+  const R = 15;
+  const T = 15;
+  const B = 32;
+
   const max = Math.max(
-    20,Math.ceil(Math.max(...values)/20)*20
+    20,
+    Math.ceil(Math.max(...values)/20)*20
   );
 
-  const x = t => L+(t-start)/(end-start)*(W-L-R);
-  const y = v => H-B-v/max*(H-T-B);
+  const x = t =>
+    L+(t-start)/(end-start)*(W-L-R);
+
+  const y = v =>
+    H-B-v/max*(H-T-B);
 
   let svg = `<svg viewBox="0 0 ${W} ${H}"
     xmlns="http://www.w3.org/2000/svg"
@@ -751,6 +945,7 @@ function renderChart(history) {
   for (let i=0;i<=4;i++) {
     const v=max*i/4;
     const py=y(v);
+
     svg+=`<line x1="${L}" y1="${py}"
       x2="${W-R}" y2="${py}"
       stroke="#34465c" stroke-dasharray="4 5"/>
@@ -761,9 +956,14 @@ function renderChart(history) {
 
   for (let i=0;i<=4;i++) {
     const t=start+(end-start)*i/4;
+
     const label=new Date(t).toLocaleTimeString(
-      "pl-PL",{hour:"2-digit",minute:"2-digit"}
+      "pl-PL",{
+        hour:"2-digit",
+        minute:"2-digit"
+      }
     );
+
     svg+=`<text x="${x(t)}" y="${H-8}"
       fill="#9cafc6" font-size="12"
       text-anchor="${i===0?"start":i===4?"end":"middle"}">
@@ -788,8 +988,9 @@ function renderChart(history) {
         continue;
       }
 
-      if (previous!==null && p.t-previous>1800000)
+      if (previous!==null && p.t-previous>1800000) {
         drawing=false;
+      }
 
       path+=(drawing?" L":" M")+
         x(p.t).toFixed(2)+" "+
@@ -806,6 +1007,7 @@ function renderChart(history) {
   }
 
   svg+="</svg>";
+
   target.innerHTML=svg;
 }
 
@@ -815,20 +1017,58 @@ function render(data) {
   const averages=data.averages || {};
   const comparison=data.comparison || {};
 
+  /* Lokalne pomiary jakości powietrza */
+
   set("pm1",format(local.pm1));
   set("pm25",format(local.pm25));
   set("pm10",format(local.pm10));
 
   updateQuality(local.pm25,local.pm10);
 
-  set("temperature",format(weather.temperature,1)+" °C");
-  set("humidity",format(weather.humidity)+" %");
-  set("pressure",format(weather.pressure,1)+" hPa");
+  /* Warunki atmosferyczne */
+
+  set(
+    "temperature",
+    formatTemperature(weather.temperature)
+  );
+
+  set(
+    "humidity",
+    format(weather.humidity)+" %"
+  );
+
+  set(
+    "pressure",
+    format(weather.pressure,1)+" hPa"
+  );
+
+  /* Temperatura minimalna i maksymalna 24h */
+
+  set(
+    "temperature-min-24h",
+    formatTemperature(weather.temperature_min_24h,true)
+  );
+
+  set(
+    "temperature-max-24h",
+    formatTemperature(weather.temperature_max_24h,true)
+  );
+
+  /* Średnie stężenia pyłów */
 
   for (const key of ["pm1","pm25","pm10"]) {
-    set(key+"-1h",format(averages[key+"_1h"],1));
-    set(key+"-24h",format(averages[key+"_24h"],1));
+    set(
+      key+"-1h",
+      format(averages[key+"_1h"],1)
+    );
+
+    set(
+      key+"-24h",
+      format(averages[key+"_24h"],1)
+    );
   }
+
+  /* Porównanie źródeł */
 
   const max=Math.max(
     75,
@@ -841,23 +1081,40 @@ function render(data) {
   updateBar("widawa",comparison.widawa_pm25,max);
   updateBar("cams",comparison.cams_pm25,max);
 
+  /* Historia pomiarów */
+
   renderChart(data.history);
+
+  /* Aktualność danych */
 
   const time=Date.parse(data.updated);
   const valid=Number.isFinite(time);
   const age=Date.now()-time;
-  const fresh=valid && age>=-60000 && age<1800000;
 
-  set("updated","Ostatnia publikacja: "+
-    (valid ? new Date(time).toLocaleString("pl-PL") : "—"));
+  const fresh=
+    valid &&
+    age>=-60000 &&
+    age<1800000;
 
-  set("status",fresh ?
-    "Dane aktualne" : "Dane nieaktualne");
+  set(
+    "updated",
+    "Ostatnia publikacja: "+
+    (valid ?
+      new Date(time).toLocaleString("pl-PL") :
+      "—")
+  );
+
+  set(
+    "status",
+    fresh ? "Dane aktualne" : "Dane nieaktualne"
+  );
 
   document.getElementById("status-dot")
-    .style.background=fresh ? "#39b979" : "#e5c65a";
+    .style.background=
+      fresh ? "#39b979" : "#e5c65a";
 
   const notice=document.getElementById("notice");
+
   notice.hidden=fresh;
 
   if (!fresh) {
@@ -873,14 +1130,19 @@ async function refresh() {
       {cache:"no-store"}
     );
 
-    if (!response.ok)
+    if (!response.ok) {
       throw new Error("Brak danych");
+    }
 
     const data=await response.json();
 
-    if (!data || typeof data!=="object" ||
-        Array.isArray(data))
+    if (
+      !data ||
+      typeof data!=="object" ||
+      Array.isArray(data)
+    ) {
       throw new Error("Nieprawidłowe dane");
+    }
 
     render(data);
 
@@ -891,7 +1153,9 @@ async function refresh() {
       .style.background="#e5c65a";
 
     const notice=document.getElementById("notice");
+
     notice.hidden=false;
+
     notice.textContent=
       "Oczekiwanie na dane ze stacji pomiarowej "+
       "lub chwilowy brak aktualizacji.";
@@ -899,6 +1163,7 @@ async function refresh() {
 }
 
 refresh();
+
 setInterval(refresh,60000);
 </script>
 
