@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-02T21:40:00.143775+01:00",
+  "updated": "2026-12-02T21:50:00.145243+01:00",
   "local": {
-    "pm1": 39.0,
-    "pm25": 69.0,
-    "pm10": 72.0
+    "pm1": 37.0,
+    "pm25": 64.0,
+    "pm10": 69.0
   },
   "weather": {
-    "temperature": -7.62,
-    "humidity": 82.83,
-    "pressure": 1030.0,
+    "temperature": -7.59,
+    "humidity": 83.03,
+    "pressure": 1030.09997558594,
     "trend": "sunny",
     "temperature_min_24h": -10.7,
     "temperature_max_24h": 2.2
   },
   "averages": {
-    "pm1_1h": 34.5,
-    "pm1_24h": 32.7,
-    "pm25_1h": 60.8,
-    "pm25_24h": 61.3,
-    "pm10_1h": 66.4,
-    "pm10_24h": 65.1
+    "pm1_1h": 36.0,
+    "pm1_24h": 32.8,
+    "pm25_1h": 63.9,
+    "pm25_24h": 61.5,
+    "pm10_1h": 69.3,
+    "pm10_24h": 65.2
   },
   "comparison": {
-    "widawa_pm25": 37.0,
-    "widawa_pm10": 100.3,
+    "widawa_pm25": 28.2,
+    "widawa_pm10": 66.7,
     "cams_pm25": 130.1,
     "cams_pm10": 149.4
   },
