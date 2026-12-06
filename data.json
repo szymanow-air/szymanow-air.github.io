@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T15:30:00.437800+01:00",
+  "updated": "2026-12-06T15:31:57.084664+01:00",
   "local": {
     "pm1": 19.0,
     "pm25": 45.0,
@@ -22,13 +22,13 @@
     "pm10_24h": 35.2
   },
   "comparison": {
-    "widawa_pm25": 15.2,
-    "widawa_pm10": 38.8,
+    "widawa_pm25": 17.5,
+    "widawa_pm10": 48.5,
     "cams_pm25": 28.5,
     "cams_pm10": 33.7
   },
   "energy": {
-    "available": false,
+    "available": true,
     "status": "Brak istotnych komunikatow",
     "active": 0,
     "planned": 0,
@@ -909,6 +909,12 @@
     },
     {
       "time": "2026-12-06T14:30:00.437800+00:00",
+      "pm1": 19.0,
+      "pm25": 45.0,
+      "pm10": 50.0
+    },
+    {
+      "time": "2026-12-06T14:31:57.084664+00:00",
       "pm1": 19.0,
       "pm25": 45.0,
       "pm10": 50.0
