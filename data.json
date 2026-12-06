@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T15:20:00.090902+01:00",
+  "updated": "2026-12-06T15:20:20.424602+01:00",
   "local": {
     "pm1": 18.0,
     "pm25": 42.0,
@@ -26,6 +26,15 @@
     "widawa_pm10": 46.6,
     "cams_pm25": 28.5,
     "cams_pm10": 33.7
+  },
+  "energy": {
+    "available": false,
+    "status": "Brak istotnych komunikatow",
+    "active": 0,
+    "planned": 0,
+    "count": 0,
+    "next_outage": null,
+    "outages": []
   },
   "history": [
     {
@@ -882,6 +891,12 @@
     },
     {
       "time": "2026-12-06T14:20:00.090902+00:00",
+      "pm1": 18.0,
+      "pm25": 42.0,
+      "pm10": 42.0
+    },
+    {
+      "time": "2026-12-06T14:20:20.424602+00:00",
       "pm1": 18.0,
       "pm25": 42.0,
       "pm10": 42.0
