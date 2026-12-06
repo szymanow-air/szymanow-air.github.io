@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1424">
-<meta name="description" content="Szymanów Air – lokalny monitoring jakości powietrza i warunków atmosferycznych.">
+<meta name="description" content="Szymanów Air – lokalny monitoring jakości powietrza, warunków atmosferycznych i komunikatów TAURON.">
 <title>Szymanów Air | Monitoring środowiska</title>
 
 <style>
@@ -58,9 +58,6 @@ header {
 }
 
 .resort-brand {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   text-align: center;
   font-size: 26px;
   font-weight: 300;
@@ -294,13 +291,8 @@ h2 {
   white-space: nowrap;
 }
 
-.temperature-min {
-  color: #82c9ff;
-}
-
-.temperature-max {
-  color: #e99b42;
-}
+.temperature-min { color: #82c9ff; }
+.temperature-max { color: #e99b42; }
 
 /* Statystyki i porównania */
 
@@ -356,6 +348,8 @@ tr:last-child td {
   transition: width .5s;
 }
 
+/* Historia pomiarów */
+
 .chart {
   width: 100%;
   min-height: 240px;
@@ -399,15 +393,123 @@ footer {
 
 a { color: var(--accent); }
 
-/* Urządzenia mobilne */
+/* ZIMOWA ENERGY */
+
+.header-status {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.header-status .connection {
+  white-space: nowrap;
+  padding: 9px 12px;
+}
+
+.energy-pill {
+  text-decoration: none;
+  color: var(--energy-color,#9cafc6);
+}
+
+.energy-pill:hover {
+  background: var(--tile);
+}
+
+.energy-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.energy-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.energy-heading h2 {
+  margin: 0;
+}
+
+.energy-heading .muted {
+  margin-left: auto;
+}
+
+.energy-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--tile);
+  padding: 16px;
+  border-radius: 12px;
+  color: var(--energy-color,#9cafc6);
+}
+
+.energy-banner strong {
+  font-size: 18px;
+}
+
+.energy-counts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.energy-counts .tile {
+  text-align: center;
+}
+
+.energy-outage {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.energy-outage strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+#energy-details:empty {
+  display: none;
+}
+
+#zimowa-energy {
+  scroll-margin-top: 16px;
+}
+
+/* Responsywność */
+
+@media(min-width:1001px) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 14px;
+  }
+
+  .header-status {
+    justify-self: end;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+}
 
 @media(max-width:1000px) {
   .resort-brand {
-    position: static;
-    transform: none;
     flex-basis: 100%;
     order: 3;
     padding-top: 10px;
+  }
+
+  .header-status {
+    margin-left: auto;
   }
 }
 
@@ -443,6 +545,7 @@ a { color: var(--accent); }
   .resort-brand {
     font-size: 24px;
     padding-top: 6px;
+    order: 0;
   }
 
   .temperature-extreme {
@@ -451,6 +554,21 @@ a { color: var(--accent); }
 
   .temperature-extreme-value {
     font-size: 24px;
+  }
+
+  .header-status {
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .header-status .connection {
+    font-size: 11px;
+    padding: 8px;
+  }
+
+  .energy-heading .muted {
+    margin-left: 0;
   }
 }
 
@@ -467,6 +585,15 @@ a { color: var(--accent); }
   .temperature-extreme-value {
     font-size: 21px;
   }
+
+  .header-status {
+    gap: 4px;
+  }
+
+  .header-status .connection {
+    font-size: 10px;
+    padding: 6px;
+  }
 }
 </style>
 </head>
@@ -474,7 +601,10 @@ a { color: var(--accent); }
 <body>
 <main class="container">
 
+<!-- NAGŁÓWEK -->
+
 <header>
+
   <div class="brand">
     <div class="logo" aria-hidden="true">≋</div>
     <div>
@@ -490,17 +620,35 @@ a { color: var(--accent); }
     <span>RESORT</span>
   </div>
 
-  <div class="connection">
-    <span class="dot" id="status-dot"></span>
-    <span id="status">Oczekiwanie na dane</span>
+  <div class="header-status">
+
+    <a class="connection energy-pill"
+       id="energy-pill"
+       href="#zimowa-energy">
+
+      <span id="energy-pill-icon"
+            aria-hidden="true">○</span>
+
+      <span id="energy-pill-text">
+        TAURON · Brak danych
+      </span>
+
+    </a>
+
+    <div class="connection">
+      <span class="dot" id="status-dot"></span>
+      <span id="status">Oczekiwanie na dane</span>
+    </div>
+
   </div>
+
 </header>
 
 <div class="notice" id="notice">
-  Strona jest w trakcie uruchamiania.
-  Rzeczywiste pomiary pojawią się po podłączeniu
-  lokalnej stacji pomiarowej.
+  Oczekiwanie na dane ze stacji pomiarowej.
 </div>
+
+<!-- AKTUALNE WARUNKI -->
 
 <div class="section-label">
   AKTUALNE WARUNKI W SZYMANOWIE
@@ -509,6 +657,7 @@ a { color: var(--accent); }
 <div class="layout">
 
   <section class="card">
+
     <div class="muted">Jakość powietrza</div>
     <div class="quality" id="quality">Brak danych</div>
 
@@ -527,6 +676,7 @@ a { color: var(--accent); }
     </div>
 
     <div class="tiles">
+
       <div class="tile">
         <div class="label">PM1</div>
         <div class="value" id="pm1">—</div>
@@ -544,6 +694,7 @@ a { color: var(--accent); }
         <div class="value" id="pm10">—</div>
         <div class="unit">µg/m³</div>
       </div>
+
     </div>
 
     <p class="muted">
@@ -551,9 +702,11 @@ a { color: var(--accent); }
       Orientacyjna ocena chwilowego zapylenia według
       progów polskiego indeksu PM, niepełny indeks EAQI.
     </p>
+
   </section>
 
   <section class="card">
+
     <h2>Warunki atmosferyczne</h2>
 
     <div class="weather">
@@ -575,21 +728,48 @@ a { color: var(--accent); }
       </div>
 
       <div class="weather-row">
+
         <div class="weather-icon">
-          <svg width="32" height="32" viewBox="0 0 40 40" style="vertical-align:middle" aria-hidden="true">
-            <circle cx="20" cy="20" r="17" fill="none" stroke="#c5b5f8" stroke-width="2"/>
-            <g stroke="#c5b5f8" stroke-width="1.8" stroke-linecap="round">
+
+          <svg width="32" height="32"
+               viewBox="0 0 40 40"
+               style="vertical-align:middle"
+               aria-hidden="true">
+
+            <circle cx="20" cy="20" r="17"
+                    fill="none"
+                    stroke="#c5b5f8"
+                    stroke-width="2"/>
+
+            <g stroke="#c5b5f8"
+               stroke-width="1.8"
+               stroke-linecap="round">
+
               <path d="M7 20h4 M29 20h4 M20 7v4 M11 11l3 3 M29 11l-3 3"/>
-              <path d="M20 20L28 12" stroke-width="2.5"/>
+
+              <path d="M20 20L28 12"
+                    stroke-width="2.5"/>
+
             </g>
-            <circle cx="20" cy="20" r="2.5" fill="#c5b5f8"/>
-            <text x="20" y="31" font-size="8" fill="#c5b5f8" text-anchor="middle">hPa</text>
+
+            <circle cx="20" cy="20" r="2.5"
+                    fill="#c5b5f8"/>
+
+            <text x="20" y="31"
+                  font-size="8"
+                  fill="#c5b5f8"
+                  text-anchor="middle">hPa</text>
+
           </svg>
+
         </div>
+
         <div class="label">Ciśnienie</div>
+
         <div class="weather-value"
              style="color:#c5b5f8"
              id="pressure">— hPa</div>
+
       </div>
 
     </div>
@@ -601,6 +781,7 @@ a { color: var(--accent); }
     <div class="temperature-extremes">
 
       <div class="temperature-extreme">
+
         <div class="temperature-extreme-label">
           <span class="temperature-arrow temperature-min">↓</span>
           <span>Minimalna</span>
@@ -610,9 +791,11 @@ a { color: var(--accent); }
              id="temperature-min-24h">
           — °C
         </div>
+
       </div>
 
       <div class="temperature-extreme">
+
         <div class="temperature-extreme-label">
           <span class="temperature-arrow temperature-max">↑</span>
           <span>Maksymalna</span>
@@ -622,6 +805,7 @@ a { color: var(--accent); }
              id="temperature-max-24h">
           — °C
         </div>
+
       </div>
 
     </div>
@@ -634,6 +818,8 @@ a { color: var(--accent); }
 
 </div>
 
+<!-- STATYSTYKI I PORÓWNANIA -->
+
 <div class="section-label">
   STATYSTYKI I PORÓWNANIA
 </div>
@@ -641,9 +827,11 @@ a { color: var(--accent); }
 <div class="layout">
 
   <section class="card">
+
     <h2>Średnie stężenia pyłów</h2>
 
     <table>
+
       <thead>
         <tr>
           <th>Parametr</th>
@@ -653,6 +841,7 @@ a { color: var(--accent); }
       </thead>
 
       <tbody>
+
         <tr>
           <td>PM1</td>
           <td id="pm1-1h">—</td>
@@ -670,19 +859,24 @@ a { color: var(--accent); }
           <td id="pm10-1h">—</td>
           <td id="pm10-24h">—</td>
         </tr>
+
       </tbody>
+
     </table>
 
     <p class="muted">
       Wszystkie wartości w µg/m³.
       Średnie obliczane przez lokalną stację.
     </p>
+
   </section>
 
   <section class="card">
+
     <h2>Porównanie źródeł – PM2.5</h2>
 
     <div class="bar-row">
+
       <div class="bar-label">
         <span>Szymanów · Pomiar · BleBox</span>
         <span id="compare-local">—</span>
@@ -691,9 +885,11 @@ a { color: var(--accent); }
       <div class="bar-track">
         <div class="bar-fill" id="bar-local"></div>
       </div>
+
     </div>
 
     <div class="bar-row">
+
       <div class="bar-label">
         <span>Widawa · Pomiar · Sensor.Community</span>
         <span id="compare-widawa">—</span>
@@ -702,9 +898,11 @@ a { color: var(--accent); }
       <div class="bar-track">
         <div class="bar-fill" id="bar-widawa"></div>
       </div>
+
     </div>
 
     <div class="bar-row">
+
       <div class="bar-label">
         <span>Open-Meteo · Model CAMS</span>
         <span id="compare-cams">—</span>
@@ -713,6 +911,7 @@ a { color: var(--accent); }
       <div class="bar-track">
         <div class="bar-fill" id="bar-cams"></div>
       </div>
+
     </div>
 
     <p class="muted">
@@ -720,15 +919,19 @@ a { color: var(--accent); }
       CAMS: dane modelowane.
       Źródła mogą mieć różne czasy aktualizacji.
     </p>
+
   </section>
 
 </div>
+
+<!-- HISTORIA POMIARÓW -->
 
 <div class="section-label">
   HISTORIA POMIARÓW
 </div>
 
 <section class="card">
+
   <h2>Zapylenie – ostatnie 24 godziny</h2>
 
   <div class="chart" id="chart">
@@ -742,13 +945,121 @@ a { color: var(--accent); }
     <span style="color:#e86b70">● PM2.5</span>
     <span style="color:#e9a64e">● PM10</span>
   </div>
+
 </section>
+
+<!-- ZIMOWA ENERGY -->
+
+<div class="section-label">
+  MONITORING DOSTAW ENERGII ELEKTRYCZNEJ
+</div>
+
+<section class="card" id="zimowa-energy">
+
+  <div class="energy-heading">
+
+    <span style="color:#e5c65a;font-size:26px">ϟ</span>
+
+    <h2>Zimowa ENERGY</h2>
+
+    <span class="muted">
+      TAURON Dystrybucja
+    </span>
+
+  </div>
+
+  <div class="energy-banner"
+       id="energy-banner"
+       role="status">
+
+    <span class="energy-icon"
+          id="energy-icon"
+          aria-hidden="true">○</span>
+
+    <strong id="energy-status">
+      Dane TAURON niedostępne
+    </strong>
+
+  </div>
+
+  <p class="muted" id="energy-message">
+    Oczekiwanie na komunikaty operatora.
+  </p>
+
+  <div class="energy-counts">
+
+    <div class="tile">
+
+      <div style="font-size:25px;color:#ed7070">
+        ϟ
+      </div>
+
+      <div class="value" id="energy-active">
+        —
+      </div>
+
+      <div class="label">
+        Aktywne wyłączenia
+      </div>
+
+    </div>
+
+    <div class="tile">
+
+      <div style="font-size:25px;color:#e5c65a">
+        ◷
+      </div>
+
+      <div class="value" id="energy-planned">
+        —
+      </div>
+
+      <div class="label">
+        Planowane wyłączenia
+      </div>
+
+    </div>
+
+  </div>
+
+  <p id="energy-next"
+     style="color:#e5c65a;font-size:14px">
+  </p>
+
+  <div id="energy-details"></div>
+
+  <p class="muted">
+    Obszar monitoringu: Szymanów · ul. Zimowa.
+    Uwzględniane są również komunikaty dotyczące
+    całego Szymanowa bez wskazania konkretnych ulic.
+    Pozostałe ulice i miejscowości są pomijane.
+  </p>
+
+  <p class="muted">
+    Horyzont monitoringu: 30 dni.
+    Dane pochodzą z komunikatów operatora
+    i nie stanowią fizycznego pomiaru obecności napięcia.
+  </p>
+
+  <a href="https://www.tauron-dystrybucja.pl/wylaczenia"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="font-size:13px">
+
+    Oficjalne komunikaty TAURON
+
+  </a>
+
+</section>
+
+<!-- O PROJEKCIE -->
 
 <div class="section-label">
   O PROJEKCIE
 </div>
 
 <section class="card">
+
   <h2>Niezależny monitoring środowiska</h2>
 
   <p class="muted">
@@ -765,16 +1076,30 @@ a { color: var(--accent); }
 
   <p class="muted">
     Źródła:
-    BleBox airSensor (Szymanów ul. Zimowa), Eve Weather (Szymanów ul. Zimowa),
+    BleBox airSensor (Szymanów ul. Zimowa),
+    Eve Weather (Szymanów ul. Zimowa),
     <a href="https://sensor.community/">Sensor.Community</a>
     i Copernicus CAMS.
   </p>
+
+  <p class="muted">
+    Zimowa ENERGY – monitoring komunikatów
+    TAURON Dystrybucja dotyczących dostaw
+    energii elektrycznej.
+  </p>
+
 </section>
 
 <footer>
-  <div id="updated">Ostatnia aktualizacja: —</div>
+
+  <div id="updated">
+    Ostatnia aktualizacja: —
+  </div>
+
   <div>Szymanów Air © 2026 by DoRa</div>
+
   <div>Lokalne pomiary · Publiczny dostęp</div>
+
 </footer>
 
 </main>
@@ -783,16 +1108,25 @@ a { color: var(--accent); }
 "use strict";
 
 const colors = [
-  "#39b979","#91c84a","#e5c65a",
-  "#e99b42","#d85555","#9b426b"
+  "#39b979",
+  "#91c84a",
+  "#e5c65a",
+  "#e99b42",
+  "#d85555",
+  "#9b426b"
 ];
 
 const qualityNames = [
-  "Bardzo dobra","Dobra","Umiarkowana",
-  "Dostateczna","Zła","Bardzo zła"
+  "Bardzo dobra",
+  "Dobra",
+  "Umiarkowana",
+  "Dostateczna",
+  "Zła",
+  "Bardzo zła"
 ];
 
 function number(v) {
+
   if (
     v === null ||
     v === undefined ||
@@ -805,165 +1139,194 @@ function number(v) {
   return Number.isFinite(n) ? n : null;
 }
 
-function format(v, digits = 0) {
+function format(v,digits=0) {
+
   const n = number(v);
 
   return n === null ? "—" :
-    n.toLocaleString("pl-PL", {
-      minimumFractionDigits: digits,
-      maximumFractionDigits: digits
+    n.toLocaleString("pl-PL",{
+      minimumFractionDigits:digits,
+      maximumFractionDigits:digits
     });
 }
 
-/* Formatowanie temperatury bez ujemnego zera */
+/* Formatowanie temperatury */
 
-function formatTemperature(v, showPlus = false) {
+function formatTemperature(v,showPlus=false) {
+
   const n = number(v);
 
   if (n === null) return "— °C";
 
-  const rounded = Math.abs(n) < 0.05 ? 0 : n;
+  const rounded = Math.abs(n)<0.05 ? 0 : n;
 
-  const result = rounded.toLocaleString("pl-PL", {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1
+  const result = rounded.toLocaleString("pl-PL",{
+    minimumFractionDigits:1,
+    maximumFractionDigits:1
   });
 
-  const prefix = showPlus && rounded > 0 ? "+" : "";
+  const prefix = showPlus && rounded>0 ? "+" : "";
 
-  return prefix + result + " °C";
+  return prefix+result+" °C";
 }
 
-function set(id, value) {
-  document.getElementById(id).textContent = value;
+function set(id,value) {
+
+  document.getElementById(id).textContent=value;
 }
 
-function level(v, thresholds) {
-  const n = number(v);
+function level(v,thresholds) {
 
-  if (n === null || n < 0) return null;
+  const n=number(v);
 
-  const i = thresholds.findIndex(t => n <= t);
+  if (n===null || n<0) return null;
 
-  return i === -1 ? 5 : i;
+  const i=thresholds.findIndex(t=>n<=t);
+
+  return i===-1 ? 5 : i;
 }
 
 function pm25Level(v) {
+
   return level(v,[13,35,55,75,110]);
 }
 
 function pm10Level(v) {
+
   return level(v,[20,50,80,110,150]);
 }
 
 function updateQuality(pm25,pm10) {
-  const a = pm25Level(pm25);
-  const b = pm10Level(pm10);
-  const el = document.getElementById("quality");
+
+  const a=pm25Level(pm25);
+  const b=pm10Level(pm10);
+
+  const el=document.getElementById("quality");
 
   document.querySelectorAll(".segment")
-    .forEach(s => s.classList.remove("active"));
+    .forEach(s=>s.classList.remove("active"));
 
-  if (a === null || b === null) {
-    el.textContent = "Brak danych";
-    el.style.color = "#9cafc6";
+  if (a===null || b===null) {
+
+    el.textContent="Brak danych";
+    el.style.color="#9cafc6";
+
     return;
   }
 
-  const i = Math.max(a,b);
+  const i=Math.max(a,b);
 
-  el.textContent = qualityNames[i];
-  el.style.color = colors[i];
+  el.textContent=qualityNames[i];
+  el.style.color=colors[i];
 
   document.querySelectorAll(".segment")[i]
     .classList.add("active");
 }
 
 function updateBar(id,value,max) {
-  const n = number(value);
-  const i = pm25Level(n);
-  const bar = document.getElementById("bar-"+id);
+
+  const n=number(value);
+  const i=pm25Level(n);
+
+  const bar=document.getElementById("bar-"+id);
 
   set(
     "compare-"+id,
-    n === null ? "—" : format(n,1)+" µg/m³"
+    n===null ? "—" : format(n,1)+" µg/m³"
   );
 
-  bar.style.width = n === null ? "0%" :
+  bar.style.width=n===null ? "0%" :
     Math.max(0,Math.min(100,n/max*100))+"%";
 
-  bar.style.background =
-    i === null ? "#9cafc6" : colors[i];
+  bar.style.background=
+    i===null ? "#9cafc6" : colors[i];
 }
 
+/* Wykres historii zapylenia */
+
 function renderChart(history) {
-  const target = document.getElementById("chart");
+
+  const target=document.getElementById("chart");
 
   if (!Array.isArray(history)) return;
 
-  const end = Date.now();
-  const start = end - 86400000;
+  const end=Date.now();
+  const start=end-86400000;
 
-  const data = history.map(p => ({
-    t: Date.parse(p.time),
-    pm1: number(p.pm1),
-    pm25: number(p.pm25),
-    pm10: number(p.pm10)
-  })).filter(p =>
+  const data=history.map(p=>({
+
+    t:Date.parse(p.time),
+    pm1:number(p.pm1),
+    pm25:number(p.pm25),
+    pm10:number(p.pm10)
+
+  })).filter(p=>
+
     Number.isFinite(p.t) &&
-    p.t >= start &&
-    p.t <= end
-  ).sort((a,b) => a.t-b.t);
+    p.t>=start &&
+    p.t<=end
 
-  if (data.length < 2) {
-    target.textContent = "Za mało danych historycznych.";
+  ).sort((a,b)=>a.t-b.t);
+
+  if (data.length<2) {
+
+    target.textContent="Za mało danych historycznych.";
+
     return;
   }
 
-  const values = data.flatMap(p =>
+  const values=data.flatMap(p=>
     [p.pm1,p.pm25,p.pm10]
-  ).filter(v => v !== null && v >= 0);
+  ).filter(v=>v!==null && v>=0);
 
   if (!values.length) {
-    target.textContent = "Brak prawidłowych pomiarów.";
+
+    target.textContent="Brak prawidłowych pomiarów.";
+
     return;
   }
 
-  const W = 800;
-  const H = 260;
-  const L = 48;
-  const R = 15;
-  const T = 15;
-  const B = 32;
+  const W=800;
+  const H=260;
+  const L=48;
+  const R=15;
+  const T=15;
+  const B=32;
 
-  const max = Math.max(
+  const max=Math.max(
     20,
     Math.ceil(Math.max(...values)/20)*20
   );
 
-  const x = t =>
+  const x=t=>
     L+(t-start)/(end-start)*(W-L-R);
 
-  const y = v =>
+  const y=v=>
     H-B-v/max*(H-T-B);
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}"
+  let svg=`<svg viewBox="0 0 ${W} ${H}"
     xmlns="http://www.w3.org/2000/svg"
-    role="img" aria-label="Historia zapylenia">`;
+    role="img"
+    aria-label="Historia zapylenia">`;
 
   for (let i=0;i<=4;i++) {
+
     const v=max*i/4;
     const py=y(v);
 
     svg+=`<line x1="${L}" y1="${py}"
       x2="${W-R}" y2="${py}"
-      stroke="#34465c" stroke-dasharray="4 5"/>
+      stroke="#34465c"
+      stroke-dasharray="4 5"/>
+
       <text x="${L-8}" y="${py+4}"
-      fill="#9cafc6" font-size="12"
+      fill="#9cafc6"
+      font-size="12"
       text-anchor="end">${Math.round(v)}</text>`;
   }
 
   for (let i=0;i<=4;i++) {
+
     const t=start+(end-start)*i/4;
 
     const label=new Date(t).toLocaleTimeString(
@@ -974,7 +1337,8 @@ function renderChart(history) {
     );
 
     svg+=`<text x="${x(t)}" y="${H-8}"
-      fill="#9cafc6" font-size="12"
+      fill="#9cafc6"
+      font-size="12"
       text-anchor="${i===0?"start":i===4?"end":"middle"}">
       ${label}</text>`;
   }
@@ -986,18 +1350,23 @@ function renderChart(history) {
   ];
 
   for (const [key,color] of series) {
+
     let path="";
     let drawing=false;
     let previous=null;
 
     for (const p of data) {
+
       if (p[key]===null || p[key]<0) {
+
         drawing=false;
         previous=null;
+
         continue;
       }
 
       if (previous!==null && p.t-previous>1800000) {
+
         drawing=false;
       }
 
@@ -1009,8 +1378,10 @@ function renderChart(history) {
       previous=p.t;
     }
 
-    svg+=`<path d="${path}" fill="none"
-      stroke="${color}" stroke-width="2.5"
+    svg+=`<path d="${path}"
+      fill="none"
+      stroke="${color}"
+      stroke-width="2.5"
       stroke-linejoin="round"
       stroke-linecap="round"/>`;
   }
@@ -1020,13 +1391,163 @@ function renderChart(history) {
   target.innerHTML=svg;
 }
 
+/* ZIMOWA ENERGY */
+
+function energyDate(value) {
+
+  const t=Date.parse(value);
+
+  return Number.isFinite(t) ?
+
+    new Date(t).toLocaleString("pl-PL",{
+
+      timeZone:"Europe/Warsaw",
+      day:"2-digit",
+      month:"2-digit",
+      year:"numeric",
+      hour:"2-digit",
+      minute:"2-digit"
+
+    }) : "—";
+}
+
+function renderEnergy(energy,fresh) {
+
+  const e=energy || {};
+
+  const active=number(e.active);
+  const planned=number(e.planned);
+  const count=number(e.count);
+
+  const valid=
+
+    fresh &&
+    e.available===true &&
+
+    [active,planned,count].every(
+      n=>Number.isInteger(n) && n>=0
+    ) &&
+
+    Array.isArray(e.outages) &&
+    count===e.outages.length &&
+    count===active+planned;
+
+  let color="#9cafc6";
+  let icon="○";
+  let short="Brak danych";
+  let title="Dane TAURON niedostępne";
+
+  let message=
+    "Nie można potwierdzić aktualnego statusu komunikatów.";
+
+  if (valid) {
+
+    if (active>0) {
+
+      color="#ed7070";
+      icon="⚠";
+      short="Trwa wyłączenie";
+      title="Trwa zgłoszone wyłączenie";
+
+      message=
+        "Operator zgłasza aktywne wyłączenie w monitorowanym obszarze.";
+
+    } else if (planned>0) {
+
+      color="#e5c65a";
+      icon="◷";
+      short="Planowane wyłączenia";
+      title="Planowane wyłączenie";
+
+      message=
+        "Operator zapowiada wyłączenie w monitorowanym obszarze.";
+
+    } else {
+
+      color="#69d9a5";
+      icon="✓";
+      short="Brak wyłączeń";
+      title="Brak istotnych komunikatów";
+
+      message=
+        "Brak zgłoszonych wyłączeń spełniających kryteria monitoringu.";
+    }
+  }
+
+  for (const id of ["energy-pill","energy-banner"]) {
+
+    document.getElementById(id)
+      .style.setProperty("--energy-color",color);
+  }
+
+  set("energy-pill-icon",icon);
+
+  set("energy-pill-text","TAURON · "+short);
+
+  set("energy-icon",icon);
+
+  set("energy-status",title);
+
+  set("energy-message",message);
+
+  set("energy-active",valid ? active : "—");
+
+  set("energy-planned",valid ? planned : "—");
+
+  set(
+    "energy-next",
+
+    valid && planned>0 ?
+
+      "Najbliższe planowane wyłączenie: "+
+      energyDate(e.next_outage)
+
+      : ""
+  );
+
+  const target=document.getElementById("energy-details");
+
+  target.replaceChildren();
+
+  if (!valid) return;
+
+  for (const outage of e.outages) {
+
+    if (!outage || typeof outage!=="object") continue;
+
+    const card=document.createElement("div");
+
+    card.className="energy-outage";
+
+    const heading=document.createElement("strong");
+
+    heading.textContent=
+      outage.description || "Komunikat operatora";
+
+    const dates=document.createElement("div");
+
+    dates.className="muted";
+
+    dates.textContent=
+      "Od: "+energyDate(outage.start)+
+      " · Do: "+energyDate(outage.end);
+
+    card.append(heading,dates);
+
+    target.append(card);
+  }
+}
+
+/* Aktualizacja wszystkich danych */
+
 function render(data) {
+
   const local=data.local || {};
   const weather=data.weather || {};
   const averages=data.averages || {};
   const comparison=data.comparison || {};
 
-  /* Lokalne pomiary jakości powietrza */
+  /* Lokalne pomiary */
 
   set("pm1",format(local.pm1));
   set("pm25",format(local.pm25));
@@ -1051,7 +1572,7 @@ function render(data) {
     format(weather.pressure,1)+" hPa"
   );
 
-  /* Temperatura minimalna i maksymalna 24h */
+  /* Temperatura minimalna i maksymalna */
 
   set(
     "temperature-min-24h",
@@ -1066,6 +1587,7 @@ function render(data) {
   /* Średnie stężenia pyłów */
 
   for (const key of ["pm1","pm25","pm10"]) {
+
     set(
       key+"-1h",
       format(averages[key+"_1h"],1)
@@ -1080,14 +1602,20 @@ function render(data) {
   /* Porównanie źródeł */
 
   const max=Math.max(
+
     75,
+
     number(local.pm25) || 0,
+
     number(comparison.widawa_pm25) || 0,
+
     number(comparison.cams_pm25) || 0
   );
 
   updateBar("local",local.pm25,max);
+
   updateBar("widawa",comparison.widawa_pm25,max);
+
   updateBar("cams",comparison.cams_pm25,max);
 
   /* Historia pomiarów */
@@ -1097,65 +1625,96 @@ function render(data) {
   /* Aktualność danych */
 
   const time=Date.parse(data.updated);
+
   const valid=Number.isFinite(time);
+
   const age=Date.now()-time;
 
   const fresh=
+
     valid &&
     age>=-60000 &&
     age<1800000;
 
   set(
+
     "updated",
+
     "Ostatnia publikacja: "+
+
     (valid ?
-      new Date(time).toLocaleString("pl-PL") :
-      "—")
+
+      new Date(time).toLocaleString("pl-PL")
+
+      : "—")
   );
 
   set(
+
     "status",
+
     fresh ? "Dane aktualne" : "Dane nieaktualne"
   );
 
   document.getElementById("status-dot")
     .style.background=
+
       fresh ? "#39b979" : "#e5c65a";
+
+  /* Komunikaty TAURON */
+
+  renderEnergy(data.energy,fresh);
+
+  /* Ostrzeżenie o nieaktualnych danych */
 
   const notice=document.getElementById("notice");
 
   notice.hidden=fresh;
 
   if (!fresh) {
+
     notice.textContent=
       "Uwaga: dane nie były ostatnio aktualizowane.";
   }
 }
 
+/* Pobieranie danych z GitHub Pages */
+
 async function refresh() {
+
   try {
+
     const response=await fetch(
+
       "./data.json?t="+Date.now(),
+
       {cache:"no-store"}
     );
 
     if (!response.ok) {
+
       throw new Error("Brak danych");
     }
 
     const data=await response.json();
 
     if (
+
       !data ||
       typeof data!=="object" ||
       Array.isArray(data)
+
     ) {
+
       throw new Error("Nieprawidłowe dane");
     }
 
     render(data);
 
   } catch(error) {
+
+    renderEnergy(null,false);
+
     set("status","Brak połączenia z danymi");
 
     document.getElementById("status-dot")
@@ -1166,6 +1725,7 @@ async function refresh() {
     notice.hidden=false;
 
     notice.textContent=
+
       "Oczekiwanie na dane ze stacji pomiarowej "+
       "lub chwilowy brak aktualizacji.";
   }
@@ -1174,14 +1734,16 @@ async function refresh() {
 refresh();
 
 setInterval(refresh,60000);
+
 </script>
 
-
 <!-- Cloudflare Web Analytics -->
+
 <script type="module"
   src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token":"1248eeb6a2e045e9bcb2f60dc3a2a715"}'>
 </script>
+
 <!-- End Cloudflare Web Analytics -->
 
 </body>
