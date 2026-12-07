@@ -1,48 +1,42 @@
 {
-  "updated": "2026-12-07T12:20:00.487698+01:00",
+  "updated": "2026-12-07T12:30:00.487467+01:00",
   "local": {
-    "pm1": 5.0,
-    "pm25": 17.0,
-    "pm10": 19.0
+    "pm1": 12.0,
+    "pm25": 39.0,
+    "pm10": 40.0
   },
   "weather": {
-    "temperature": 1.8,
-    "humidity": 85.58,
+    "temperature": 1.6,
+    "humidity": 85.34,
     "pressure": 1037.30004882812,
     "trend": "sunny",
     "temperature_min_24h": -2.2,
     "temperature_max_24h": 1.9
   },
   "averages": {
-    "pm1_1h": 6.7,
+    "pm1_1h": 7.1,
     "pm1_24h": 10.6,
-    "pm25_1h": 18.2,
+    "pm25_1h": 19.6,
     "pm25_24h": 30.8,
-    "pm10_1h": 21.0,
+    "pm10_1h": 22.7,
     "pm10_24h": 33.6
   },
   "comparison": {
-    "widawa_pm25": 11.7,
-    "widawa_pm10": 34.6,
+    "widawa_pm25": 10.1,
+    "widawa_pm10": 32.8,
     "cams_pm25": 20.8,
     "cams_pm10": 23.5
   },
   "energy": {
-    "available": false,
-    "status": "Dane TAURON niedostepne",
-    "active": null,
-    "planned": null,
-    "count": 325,
+    "available": true,
+    "status": "Brak istotnych komunikatow",
+    "active": 0,
+    "planned": 0,
+    "count": 0,
     "next_outage": null,
-    "outages": "[{'scope': 'area', 'outage_list_type': 2, 'address_resolved': False, 'address_point_match': 'unavailable', 'coordinates_type': 2, 'description': 'Szymanów', 'start': datetime.datetime(2026, 12, 7, 10, 17, 13, 443000, tzinfo=datetime.timezone.utc), 'end': datetime.datetime(2026, 12, 7, 11, 30, tzinfo=datetime.timezone.utc)}]"
+    "outages": []
   },
   "history": [
-    {
-      "time": "2026-12-06T11:30:00.449758+00:00",
-      "pm1": 6.0,
-      "pm25": 26.0,
-      "pm10": 26.0
-    },
     {
       "time": "2026-12-06T11:40:00.450432+00:00",
       "pm1": 7.0,
@@ -924,6 +918,12 @@
       "pm1": 5.0,
       "pm25": 17.0,
       "pm10": 19.0
+    },
+    {
+      "time": "2026-12-07T11:30:00.487467+00:00",
+      "pm1": 12.0,
+      "pm25": 39.0,
+      "pm10": 40.0
     }
   ]
 }
