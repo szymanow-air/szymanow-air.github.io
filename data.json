@@ -1,31 +1,31 @@
 {
-  "updated": "2026-12-08T09:40:00.487782+01:00",
+  "updated": "2026-12-08T09:50:00.487755+01:00",
   "local": {
     "pm1": 0.0,
     "pm25": 0.0,
-    "pm10": 0.0
+    "pm10": 1.0
   },
   "weather": {
-    "temperature": 3.05,
-    "humidity": 90.73,
-    "pressure": 1021.20001220703,
+    "temperature": 3.18,
+    "humidity": 90.68,
+    "pressure": 1021.29998779297,
     "trend": "rainy",
-    "temperature_min_24h": -0.6,
-    "temperature_max_24h": 3.0
+    "temperature_min_24h": -0.5,
+    "temperature_max_24h": 3.2
   },
   "averages": {
     "pm1_1h": null,
     "pm1_24h": 10.8,
     "pm25_1h": 1.2,
     "pm25_24h": 24.6,
-    "pm10_1h": 1.4,
-    "pm10_24h": 26.6
+    "pm10_1h": 1.0,
+    "pm10_24h": 26.5
   },
   "comparison": {
-    "widawa_pm25": 4.1,
-    "widawa_pm10": 6.9,
-    "cams_pm25": 8.2,
-    "cams_pm10": 10.6
+    "widawa_pm25": 5.1,
+    "widawa_pm10": 8.8,
+    "cams_pm25": 7.1,
+    "cams_pm10": 9.0
   },
   "energy": {
     "available": true,
@@ -37,12 +37,6 @@
     "outages": []
   },
   "history": [
-    {
-      "time": "2026-12-07T08:50:00.488214+00:00",
-      "pm1": 6.0,
-      "pm25": 22.0,
-      "pm10": 26.0
-    },
     {
       "time": "2026-12-07T09:00:00.487361+00:00",
       "pm1": 7.0,
@@ -900,6 +894,12 @@
       "pm1": 0.0,
       "pm25": 0.0,
       "pm10": 0.0
+    },
+    {
+      "time": "2026-12-08T08:50:00.487755+00:00",
+      "pm1": 0.0,
+      "pm25": 0.0,
+      "pm10": 1.0
     }
   ]
 }
