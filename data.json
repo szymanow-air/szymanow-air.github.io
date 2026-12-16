@@ -1,48 +1,42 @@
 {
-  "updated": "2026-12-16T15:50:00.212663+01:00",
+  "updated": "2026-12-16T16:00:00.212856+01:00",
   "local": {
-    "pm1": 34.0,
-    "pm25": 56.0,
-    "pm10": 59.0
+    "pm1": 14.0,
+    "pm25": 31.0,
+    "pm10": 32.0
   },
   "weather": {
-    "temperature": 6.4,
-    "humidity": 91.67,
+    "temperature": 5.9,
+    "humidity": 91.92,
     "pressure": 1021.40002441406,
     "trend": "cloudy",
     "temperature_min_24h": 2.1,
     "temperature_max_24h": 8.1
   },
   "averages": {
-    "pm1_1h": 59.0,
+    "pm1_1h": 52.0,
     "pm1_24h": 25.1,
-    "pm25_1h": 99.8,
+    "pm25_1h": 88.0,
     "pm25_24h": 45.4,
-    "pm10_1h": 103.3,
-    "pm10_24h": 47.9
+    "pm10_1h": 91.4,
+    "pm10_24h": 48.0
   },
   "comparison": {
-    "widawa_pm25": 10.1,
-    "widawa_pm10": 19.3,
-    "cams_pm25": 14.1,
-    "cams_pm10": 21.7
+    "widawa_pm25": 9.5,
+    "widawa_pm10": 18.7,
+    "cams_pm25": 15.1,
+    "cams_pm10": 23.4
   },
   "energy": {
-    "available": true,
-    "status": "Brak istotnych komunikatow",
-    "active": 0,
-    "planned": 0,
-    "count": 0,
+    "available": false,
+    "status": "Dane TAURON niedostepne",
+    "active": null,
+    "planned": null,
+    "count": null,
     "next_outage": null,
     "outages": []
   },
   "history": [
-    {
-      "time": "2026-12-15T15:00:00.487931+00:00",
-      "pm1": 26.0,
-      "pm25": 47.0,
-      "pm10": 48.0
-    },
     {
       "time": "2026-12-15T15:10:00.487458+00:00",
       "pm1": 32.0,
@@ -894,6 +888,12 @@
       "pm1": 34.0,
       "pm25": 56.0,
       "pm10": 59.0
+    },
+    {
+      "time": "2026-12-16T15:00:00.212856+00:00",
+      "pm1": 14.0,
+      "pm25": 31.0,
+      "pm10": 32.0
     }
   ]
 }
